@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udyami Sakhi - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, 100px) scale(1.1); }
+            50% { transform: translate(-50px, 150px) scale(0.9); }
+            75% { transform: translate(150px, -100px) scale(1.05); }
+        }
+
+        .deck-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .slide-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            min-height: 700px;
+        }
+
+        .slide {
+            display: none;
+            padding: 80px;
+            min-height: 700px;
+            color: white;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        .title-slide {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 60px,
+                rgba(255, 255, 255, 0.03) 60px,
+                rgba(255, 255, 255, 0.03) 120px
+            );
+            animation: slidePattern 20s linear infinite;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(120px, 120px); }
+        }
+
+        .title-slide .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-emoji {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .title-slide h1 {
+            font-size: 5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .title-slide .tagline {
+            font-size: 1.8em;
+            font-weight: 300;
+            margin-bottom: 60px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .title-slide .event-info {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2;
+        }
+
+        h2 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            border-radius: 3px;
+        }
+
+        .problem-context {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 159, 64, 0.15));
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #ff6b6b;
+            margin-bottom: 40px;
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .issue-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .issue-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .issue-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .issue-card:hover::before {
+            opacity: 1;
+        }
+
+        .issue-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .issue-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .issue-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #667eea;
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-emoji {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+            font-size: 1.05em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1));
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(240, 147, 251, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px rgba(240, 147, 251, 0.3);
+        }
+
+        .insight-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #f093fb;
+        }
+
+        .tech-section {
+            margin-bottom: 40px;
+        }
+
+        .tech-section h3 {
+            font-size: 1.5em;
+            color: #4facfe;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(0, 242, 254, 0.2));
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid #4facfe;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.4), rgba(0, 242, 254, 0.4));
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.5);
+        }
+
+        .monetization-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .monetization-card {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(16, 185, 129, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(52, 211, 153, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .monetization-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(52, 211, 153, 0.4);
+        }
+
+        .monetization-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .monetization-card h4 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #34d399;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(124, 58, 237, 0.15));
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .metric-card .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .metric-card h4 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #a78bfa;
+        }
+
+        .roadmap-container {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .roadmap-container::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea, #f093fb);
+        }
+
+        .roadmap-phase {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-phase::before {
+            content: '';
+            position: absolute;
+            left: -59px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid #0a0e27;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+
+        .roadmap-phase:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .roadmap-phase strong {
+            font-size: 1.4em;
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .why-now-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .why-now-card {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.15));
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .why-now-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(251, 191, 36, 0.4);
+        }
+
+        .why-now-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .why-now-card h4 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        .cta-slide {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.2));
+        }
+
+        .cta-content {
+            max-width: 800px;
+        }
+
+        .cta-content h2 {
+            font-size: 4em;
+            margin-bottom: 40px;
+        }
+
+        .cta-list {
+            font-size: 1.8em;
+            line-height: 2.5;
+            margin: 40px 0;
+        }
+
+        .cta-list p {
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .cta-highlight {
+            font-size: 2em;
+            font-weight: 700;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 1200px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .monetization-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 40px; }
+            h2 { font-size: 2.5em; }
+            .features-grid { grid-template-columns: 1fr; }
+            .issues-grid { grid-template-columns: 1fr; }
+            .monetization-grid { grid-template-columns: 1fr; }
+            .title-slide h1 { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="deck-container">
+        <div class="slide-wrapper">
+            <div class="slide active title-slide">
+                <div class="content">
+                    <div class="logo-emoji">🚀</div>
+                    <h1>Udyami Sakhi</h1>
+                    <div class="tagline">Empowering Women Entrepreneurs with Digital Tools</div>
+                    <div class="event-info">
+                        <p><strong>Team:</strong> ByteCoders</p>
+                        <p><strong>Code Slayer</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>The Problem</h2>
+                <div class="problem-context">
+                    <strong>In rural and semi-urban India, women entrepreneurs face significant barriers to business growth and digital inclusion.</strong>
+                </div>
+                <div class="issues-grid">
+                    <div class="issue-card">
+                        <div class="issue-icon">📱</div>
+                        <h4>Digital Divide</h4>
+                        <p>Limited access to literacy-agnostic financial management tools</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">🏪</div>
+                        <h4>Market Access</h4>
+                        <p>Restricted reach to local markets and customers</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">🤝</div>
+                        <h4>Support Networks</h4>
+                        <p>Lack of mentorship and community support</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">💰</div>
+                        <h4>Financial Barriers</h4>
+                        <p>Complex navigation of government schemes and funding</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Our Solution</h2>
+                <p style="font-size: 1.4em; margin-bottom: 40px; color: rgba(255,255,255,0.8);">A mobile-first, vernacular-first, voice-enabled toolkit for women micro-entrepreneurs</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-emoji">📊</span>
+                        <h4>Hisaab-Kitaab</h4>
+                        <p>Voice-logged ledger, credit tracker, smart pricing, and liquidity forecast</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-emoji">🏪</span>
+                        <h4>Bazaar Connect</h4>
+                        <p>Digital marketplace with order management and secure payments</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-emoji">📚</span>
+                        <h4>Gyan Kendra</h4>
+                        <p>Vernacular videos on schemes, quality checks, and business skills</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-emoji">👥</span>
+                        <h4>Sakhi Circle</h4>
+                        <p>Women-only forums, mentorship, and local meetup notifications</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-emoji">💼</span>
+                        <h4>My Business</h4>
+                        <p>Digital business card, catalog maker, and invoice generator</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Research-Backed Approach</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>🤝 B2B Partnerships</h4>
+                        <p>Collaborations with SHGs, NGOs, and government missions ensure bulk adoption and credibility</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>💎 Financial Risk Mitigation</h4>
+                        <p>Cash flow projections and escrow payments protect users from transactional risks</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>✨ Quality & Mentorship</h4>
+                        <p>Quality check resources and mentorship enhance product quality and entrepreneurial confidence</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>🚀 Integrated Management</h4>
+                        <p>Business tools, learning resources, and funding checks support scalability</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Technology Stack</h2>
+                <div class="tech-section">
+                    <h3>Frontend</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Flutter</span>
+                        <span class="tech-badge">React Native</span>
+                    </div>
+                </div>
+                <div class="tech-section">
+                    <h3>Backend</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Python (Django/Flask)</span>
+                        <span class="tech-badge">Node.js (Express)</span>
+                    </div>
+                </div>
+                <div class="tech-section">
+                    <h3>Database & Cloud</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">PostgreSQL</span>
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">AWS</span>
+                        <span class="tech-badge">Google Cloud</span>
+                    </div>
+                </div>
+                <div class="tech-section">
+                    <h3>AI & Payments</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">NLP (Voice-to-Text)</span>
+                        <span class="tech-badge">Sentiment Analysis</span>
+                        <span class="tech-badge">Razorpay</span>
+                        <span class="tech-badge">UPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Monetization Strategy</h2>
+                <div class="monetization-grid">
+                    <div class="monetization-card">
+                        <div class="monetization-icon">💎</div>
+                        <h4>Freemium Model</h4>
+                        <p>₹0/month for core features</p>
+                        <p style="margin-top: 10px; font-weight: 700;">₹99/month for premium analytics</p>
+                    </div>
+                    <div class="monetization-card">
+                        <div class="monetization-icon">🤝</div>
+                        <h4>B2B Partnerships</h4>
+                        <p>Bulk subscriptions via NGOs, SHGs, and government missions</p>
+                    </div>
+                    <div class="monetization-card">
+                        <div class="monetization-icon">⚡</div>
+                        <h4>Value-Added Services</h4>
+                        <p>Commissions on payments, logistics, and loan facilitation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Expected Impact</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="content">
+                            <div class="metric-icon">📈</div>
+                            <h4>User Adoption</h4>
+                            <p>Active users and businesses onboarded across rural India</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="content">
+                            <div class="metric-icon">💰</div>
+                            <h4>Financial Inclusion</h4>
+                            <p>Reduced reliance on informal loans and improved credit access</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="content">
+                            <div class="metric-icon">💪</div>
+                            <h4>Empowerment</h4>
+                            <p>Increased confidence, network expansion, and access to resources</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="content">
+                            <div class="metric-icon">🚀</div>
+                            <h4>Economic Growth</h4>
+                            <p>Improved sales, profits, and market reach for women entrepreneurs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Implementation Roadmap</h2>
+                <div class="roadmap-container">
+                    <div class="roadmap-phase">
+                        <strong>Phase 1: Planning & Research</strong>
+                        <p>Understanding user needs and market landscape</p>
+                    </div>
+                    <div class="roadmap-phase">
+                        <strong>Phase 2: Backend Development</strong>
+                        <p>Setting up databases, APIs, and server infrastructure</p>
+                    </div>
+                    <div class="roadmap-phase">
+                        <strong>Phase 3: Frontend Development</strong>
+                        <p>Designing user interfaces and integrating features</p>
+                    </div>
+                    <div class="roadmap-phase">
+                        <strong>Phase 4: Integrations</strong>
+                        <p>Payment gateways, notifications, and analytics</p>
+                    </div>
+                    <div class="roadmap-phase">
+                        <strong>Phase 5: Testing & Deployment</strong>
+                        <p>User testing and platform launch</p>
+                    </div>
+                    <div class="roadmap-phase">
+                        <strong>Phase 6: Feedback & Scaling</strong>
+                        <p>Gathering user feedback and expanding features</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>Why Now?</h2>
+                <div class="why-now-grid">
+                    <div class="why-now-card">
+                        <div class="why-now-icon">📊</div>
+                        <h4>Market Opportunity</h4>
+                        <p>Growing number of women entrepreneurs in rural and semi-urban India</p>
+                    </div>
+                    <div class="why-now-card">
+                        <div class="why-now-icon">📱</div>
+                        <h4>Technology Ready</h4>
+                        <p>Increased smartphone penetration and internet access</p>
+                    </div>
+                    <div class="why-now-card">
+                        <div class="why-now-icon">🏛️</div>
+                        <h4>Government Support</h4>
+                        <p>MUDRA, PMGDISHA, and Digital India initiatives</p>
+                    </div>
+                    <div class="why-now-card">
+                        <div class="why-now-icon">🌟</div>
+                        <h4>Social Impact</h4>
+                        <p>Empowering women drives community development and economic growth</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide cta-slide">
+                <div class="cta-content">
+                    <h2>Join Us in Creating Change</h2>
+                    <div class="cta-list">
+                        <p>✨ Seeking mentorship and guidance</p>
+                        <p>🤝 Building strategic partnerships</p>
+                        <p>💰 Funding to scale impact</p>
+                    </div>
+                    <div class="cta-highlight">
+                        Together, we can empower women entrepreneurs and drive social transformation.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
